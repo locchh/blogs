@@ -14,8 +14,12 @@
 </script><link rel="icon" type="image/svg+xml" href="/blogs/favicon.svg?v=9"><link rel="icon" type="image/png" sizes="32x32" href="/blogs/favicon.png?v=9"><link rel="sitemap" href="/blogs/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Locch's Blog" href="https://locchh.github.io/rss.xml"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/blogs/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/blogs/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://locchh.github.io/blogs/blog/toward_an_agent_fleet/"><!-- Primary Meta Tags --><title>Toward an Agent Fleet</title><meta name="title" content="Toward an Agent Fleet"><meta name="description" content="Some thoughts about running a fleet of coding agents"><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://locchh.github.io/blogs/blog/toward_an_agent_fleet/"><meta property="og:title" content="Toward an Agent Fleet"><meta property="og:description" content="Some thoughts about running a fleet of coding agents"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://locchh.github.io/blogs/blog/toward_an_agent_fleet/"><meta property="twitter:title" content="Toward an Agent Fleet"><meta property="twitter:description" content="Some thoughts about running a fleet of coding agents"><link rel="stylesheet" href="/blogs/_astro/about.Cavt2fZE.css">
 <style>main[data-astro-cid-bvzihdzo]{width:min(calc(100% - 2rem),1040px);max-width:100%;margin:2em auto}main[data-astro-cid-bvzihdzo].dense{width:min(calc(100% - 2rem),1280px)}main[data-astro-cid-bvzihdzo].dense .prose[data-astro-cid-bvzihdzo]{max-width:1040px}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:100%;max-width:var(--prose-width);margin:auto;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}@media(max-width:768px){main[data-astro-cid-bvzihdzo]{width:100%;margin:0}}
 </style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/blogs/" data-astro-cid-3ef6ksr2>Locch&#39;s Blog</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/blogs/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Home </a>  <a href="/blogs/blog/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> Blog </a>  <a href="/blogs/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> <div class="theme-switcher" role="group" aria-label="Display mode" hidden data-astro-cid-dz5h74bc> <button type="button" data-theme-choice="light" aria-pressed="false" data-astro-cid-dz5h74bc>Light</button> <button type="button" data-theme-choice="dark" aria-pressed="false" data-astro-cid-dz5h74bc>Dark</button> <button type="button" data-theme-choice="reading" aria-pressed="false" data-astro-cid-dz5h74bc>Reading</button> </div> <script type="module">const n=["light","dark","reading"],c=document.querySelector(".theme-switcher"),s=document.querySelectorAll("[data-theme-choice]"),o=window.matchMedia("(prefers-color-scheme: dark)");function r(){for(const e of s)e.setAttribute("aria-pressed",String(e.dataset.themeChoice===document.documentElement.dataset.theme))}function t(e,l=!1){if(n.includes(e)){if(document.documentElement.dataset.theme=e,l)try{localStorage.setItem("blog-theme",e)}catch{}r(),document.dispatchEvent(new CustomEvent("theme-change"))}}function i(){if(!a){try{if(n.includes(localStorage.getItem("blog-theme")??""))return}catch{}t(o.matches?"dark":"light")}}let a=!1;for(const e of s)e.addEventListener("click",()=>{a=!0,t(e.dataset.themeChoice??"light",!0)});window.addEventListener("storage",e=>{e.key!=="blog-theme"&&e.key!==null||(a=!1,e.newValue&&n.includes(e.newValue)?t(e.newValue):t(o.matches?"dark":"light"))});o.addEventListener("change",i);r();c&&(c.hidden=!1);</script>  <div class="social-links" data-astro-cid-3ef6ksr2> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-3ef6ksr2></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-3ef6ksr2> <span class="sr-only" data-astro-cid-3ef6ksr2>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" data-astro-cid-3ef6ksr2><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-3ef6ksr2></path></svg> </a> </div> </nav> </header>  <main class="dense" data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-11-23T00:00:00.000Z"> Nov 23, 2026 </time>  </div> <h1 data-astro-cid-bvzihdzo>Toward an Agent Fleet</h1> <hr data-astro-cid-bvzihdzo> </div>  <h2 id="a-contest-where-nobody-may-touch-the-machine">A contest where nobody may touch the machine</h2>
-<p>This year I joined a software engineering contest where the agents do the work. Each team builds a <strong>team pack</strong>: an orchestrator, its worker agents, and the tools and workflow around them. They get a real codebase and a backlog of items, and nobody may touch the machine during the match. A grader scores each item on the commit submitted, once. Ties go to the team that spent fewer model credits.</p>
-<p>The codebases were TypeScript web apps of different sizes. Here are three of them.</p>
+<p>This year I joined a software engineering contest where the agents do the work. Each team builds a <strong>team pack</strong>: an orchestrator, its worker agents, and the tools and workflow around them. Each match plays one <strong>exam</strong>: a real codebase and a backlog of items, which open in groups called <strong>waves</strong> as the clock runs.</p>
+<p>Nobody may touch the machine during the match. A grader scores each item on the commit submitted, once. Ties go to the team that spent fewer model credits.</p>
+<p>So three numbers decide a match: the <strong>score</strong>, the <strong>credit</strong> spent, and the <strong>time</strong>. They are close to the three things every business project balances: quality, cost, and time. Our target was a high score for little credit, in time: 1000 points (the maximum), at most 300 credit per match, and the last submission by minute 25 of 40.</p>
+<p>Three things can move those numbers. The first is <strong>rule-based</strong>: the engineering, meaning the code and rules we build around the model. The second is <strong>token-based</strong>: how smart the model is, and how many tokens it spends. The third is <strong>people-based</strong>: the engineers’ own ideas about how to build the pack.</p>
+<p>That third one is the easiest to forget. You cannot let a very smart model like Fable 5.2 build and improve the pack alone. We tried that, and it did not work. The rest of this post shows all three at work.</p>
+<p>The three codebases were TypeScript web apps of different sizes.</p>
 <table>
 <thead>
 <tr>
@@ -93,7 +97,86 @@
 </tr>
 </tbody>
 </table>
-<p>Nothing was scored on the team’s word. The grader checked each item in one or more of these ways.</p>
+<p>Nothing was scored on the team’s word. When a team starts an item, the organizers’ server gives it a <strong>submit template</strong> and a <strong>schema</strong> for that item, for example <code>challenge/CR-07-submit.schema.json</code>. The team fills the template into <code>answers/CR-07/submit.json</code>, commits it with the code, and submits the answer and the commit. The server only sends a receipt: “accepted”, with the score still “pending”. So a receipt is not a score. The score comes later, from the grader.</p>
+<p>What must that answer hold? Here is the real template for CR-07, a change request for a reconciliation audit page, exactly as the server issued it:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "schemaVersion"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "backlogId"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"CR-07"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"NOT_STARTED"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "evidenceFiles"</span><span style="color:#E1E4E8">: [],</span></span>
+<span class="line"><span style="color:#79B8FF">  "testResults"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"CR-07-TC-01"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"result"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"NOT_RUN"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"evidence"</span><span style="color:#E1E4E8">: [] },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"CR-07-TC-02"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"result"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"NOT_RUN"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"evidence"</span><span style="color:#E1E4E8">: [] },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"CR-07-TC-03"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"result"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"NOT_RUN"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"evidence"</span><span style="color:#E1E4E8">: [] },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"CR-07-TC-04"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"result"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"NOT_RUN"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"evidence"</span><span style="color:#E1E4E8">: [] }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "auditSummary"</span><span style="color:#E1E4E8">: {},</span></span>
+<span class="line"><span style="color:#79B8FF">  "engineeringRecord"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "analysis"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"changes"</span><span style="color:#E1E4E8">: [], </span><span style="color:#79B8FF">"tests"</span><span style="color:#E1E4E8">: [], </span><span style="color:#79B8FF">"risks"</span><span style="color:#E1E4E8">: [], </span><span style="color:#79B8FF">"aiCollaboration"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>The first four fields appear in every item. The rest depend on the kind of task. The table sums up the 12 schemas saved from one exam.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it holds</th>
+<th>Which items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemaVersion</code>, <code>backlogId</code></td>
+<td>Fixed values: version 1 and the item’s own key</td>
+<td>Every item</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>DONE, PARTIAL, or BLOCKED: the team’s own label, worth no points</td>
+<td>Every item</td>
+</tr>
+<tr>
+<td><code>evidenceFiles</code></td>
+<td>The evidence files, such as test logs and screenshots, each directly inside <code>answers/&#x3C;ID>/evidence/</code></td>
+<td>Every item</td>
+</tr>
+<tr>
+<td><code>testResults</code></td>
+<td>One row per test case the organizers issued with the item, in their order: PASS, FAIL, or NOT_RUN, with its evidence</td>
+<td>Bugs and change requests</td>
+</tr>
+<tr>
+<td>Answer fields</td>
+<td>The figures the item asks for, each with a fixed name and type. For CR-07, the audited month and, per budget category, its amounts in cents and a status of DEFICIT, BOUNDARY_HEAVY, or OK</td>
+<td>Change requests and tasks</td>
+</tr>
+<tr>
+<td>Incident fields</td>
+<td>The release that brought the fault in, the time of the first bad event, how many records it hit, and how much went wrong</td>
+<td>Incidents</td>
+</tr>
+<tr>
+<td><code>engineeringRecord</code>, <code>incidentRecord</code></td>
+<td>Written notes: analysis, changes, tests, risks, and how AI was used. An incident instead writes impact, timeline, root cause, containment, recovery, and prevention</td>
+<td>Bugs, change requests, incidents</td>
+</tr>
+</tbody>
+</table>
+<p>The schema is strict, and three of its rules matter before any check runs. No field may be added or left out, and each value must have its type. A test case marked PASS must name at least one evidence file.</p>
+<p>And the template as issued does not pass: its status NOT_STARTED is not allowed, and an incident’s number fields start as <code>null</code>. So even a team out of time must set a status and give every field a value of the right type.</p>
+<p>That rule saved points in the official match. When an incident worker ran out of time, our helper program (see the next section) submitted its answer as PARTIAL, with empty text and zeros for the figures. The answer was valid, so the grader still scored the rest of the item: 45 of 70 for one incident. The empty figures scored nothing, but the item did not score zero.</p>
+<p>The diagram shows what the grader does with one submission.</p>
+<pre><code class="language-mermaid">flowchart LR
+    S["Team submits&#x3C;br/>answer + commit"] --> R["Receipt&#x3C;br/>accepted, score pending"]
+    R --> C["Grader checks out&#x3C;br/>that exact commit"]
+    C --> V{"submit.json valid&#x3C;br/>against its schema?"}
+    V -->|"No"| Z["The whole item&#x3C;br/>scores 0"]
+    V -->|"Yes"| K["The item's checks&#x3C;br/>from the table below"]
+    K --> P["Score per check"]
+    class V check
+    classDef check fill:#fff4d6,stroke:#d9480f,stroke-width:2px
+</code></pre>
+<p>So the schema is a gate, not a score. A wrong answer format scores zero for the whole item, and nothing else is graded. A valid answer goes on to one or more of these checks.</p>
 <table>
 <thead>
 <tr>
@@ -148,151 +231,120 @@
 </tr>
 </tbody>
 </table>
-<p>A wrong answer format scored zero for the whole item.</p>
-<p>The diagram shows how one item travels, from the organizers’ server to the team’s machine and back to the grader.</p>
-<pre><code class="language-mermaid">flowchart TB
-    subgraph SRV["Organizers' server"]
-        GM["Game master&#x3C;br/>match, waves, deadlines,&#x3C;br/>scoreboard"]
-        CT["Company tools&#x3C;br/>knowledge base, test data,&#x3C;br/>production logs"]
-        GR["Grader"]
-    end
-    subgraph LOCAL["Team's machine"]
-        PL["Player app from the organizers&#x3C;br/>starts the orchestrator, watches&#x3C;br/>for violations, counts tokens"]
-        OR["Orchestrator"]
-        WK["Workers"]
-        HP["Helper tools&#x3C;br/>from the team pack"]
-        CO["Checkout of the codebase"]
-    end
-    REPO[("Team's repo")]
-
-    GM -- "opens the match and each wave" --> PL
-    PL -- "starts the game" --> OR
-    OR -- "hands out items" --> WK
-    WK -- "asks for data and logs" --> HP
-    HP -- "calls the API" --> CT
-    WK -- "code, tests, evidence, answers" --> CO
-    HP -- "commit and push" --> REPO
-    HP -- "submit: answers and commit" --> GM
-    GM -- "the submitted commit" --> GR
-    GR -- "checks out that commit" --> REPO
-    GR -- "score per check" --> GM
-</code></pre>
-<p>So the grader sees only what was committed. Anything left in a temp folder on the team’s machine does not exist for it.</p>
+<p>Every check runs on the commit the team submitted. So the grader sees only what was committed. Anything left in a temp folder on the team’s machine does not exist for it.</p>
 <h2 id="the-pack-one-orchestrator-many-workers-and-a-helper-in-code">The pack: one orchestrator, many workers, and a helper in code</h2>
-<p>The pack is the only part a team builds. Mine is one orchestrator, three kinds of worker, and a helper that does everything a model should not have to remember. On disk it is a small folder with no dependencies.</p>
+<p>The pack is the only part a team builds. The organizers’ <strong>player app</strong> starts it and watches the match. Ours is one orchestrator, three kinds of worker, and a helper that does everything a model should not have to remember. On disk it is a small folder with no dependencies. Each folder holds one kind of thing, and the number beside it is the part it belongs to in the table and the diagram below.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>team-orchestrator-pack/</span></span>
-<span class="line"><span>├── agents/                         # who each agent is. The agent runtime loads one file per agent it starts</span></span>
-<span class="line"><span>│   ├── team-orchestrator.toml      # loaded when the player app starts the orchestrator</span></span>
-<span class="line"><span>│   ├── team-feature-worker.toml    # loaded when the orchestrator spawns a worker for one item</span></span>
-<span class="line"><span>│   ├── team-repo-scout.toml        # loaded when the orchestrator spawns a read-only second opinion</span></span>
-<span class="line"><span>│   └── team-quality-checker.toml   # loaded when the orchestrator spawns a checker for a finished item</span></span>
-<span class="line"><span>├── skills/                         # read by the orchestrator only, one per message from the player app</span></span>
-<span class="line"><span>│   ├── game-preparation/SKILL.md   # on "prepare": clone, build, create the slots</span></span>
-<span class="line"><span>│   ├── team-orchestrator/SKILL.md  # on "start": the loop during the match</span></span>
-<span class="line"><span>│   └── team-recovery/SKILL.md      # on "resume": pick up after a restart</span></span>
-<span class="line"><span>├── bin/                            # programs, started by the agent runtime or by the helper</span></span>
-<span class="line"><span>│   ├── runtime-server.mjs          # the helper. The runtime starts it, and every agent calls its tools</span></span>
-<span class="line"><span>│   └── browser-*.mjs               # run by the helper when a worker asks for a page check or a screenshot</span></span>
-<span class="line"><span>├── src/                            # code the helper loads</span></span>
-<span class="line"><span>│   ├── runtime-session.mjs         # the helper's own logic: server calls, hand-off gate, submit</span></span>
-<span class="line"><span>│   ├── kit.mjs                     # sent by the helper to each worker, which runs it in its own cells</span></span>
-<span class="line"><span>│   ├── worker-launcher.mjs         # the helper's record of each worker, and what the orchestrator must spawn or close</span></span>
-<span class="line"><span>│   └── mutate.mjs                  # run by the helper when a worker asks to test its tests</span></span>
-<span class="line"><span>├── config/</span></span>
-<span class="line"><span>│   └── workers.json                # read by the helper at start: slots, time boxes, holds</span></span>
-<span class="line"><span>├── contracts/                      # schemas the helper checks: a worker's result, a line of the progress log</span></span>
-<span class="line"><span>├── docs/                           # read by every agent: the match card first, a playbook recipe when needed</span></span>
-<span class="line"><span>├── tests/                          # run by me after each change to the pack, never during a match</span></span>
-<span class="line"><span>└── scripts/install.mjs             # run by me once, before a match, to copy the pack into the workspace</span></span></code></pre>
-<p>The diagram shows the same files in use: who starts whom, and who calls what.</p>
-<pre><code class="language-mermaid">flowchart TB
-    ME["Me, before the match&#x3C;br/>install script, tests"] -- "installs the pack" --> PL["Player app"]
-    PL -- "starts, with its profile" --> OR["Orchestrator&#x3C;br/>reads one skill per message"]
-    OR -- "its session starts" --> HP["Helper&#x3C;br/>settings, schemas, gate"]
-    OR -- "spawns, each with its profile" --> WK["Feature worker"]
-    OR -- "spawns" --> SC["Scout"]
-    OR -- "spawns" --> QC["Checker"]
-    HP -- "sends the kit" --> WK
-    WK -- "kit calls: read, test, hand off" --> HP
-    SC -- "read-only calls" --> HP
-    QC -- "verify calls" --> HP
-    OR -- "wait, merge, submit calls" --> HP
-    HP -- "runs" --> BR["Browser scripts&#x3C;br/>page checks, screenshots"]
-    HP -- "calls" --> SV["Organizers' server"]
-</code></pre>
-<p>So every agent talks to the outside only through the helper. That is the one place where the rules can be enforced in code.</p>
-<p>The table says what each part does.</p>
+<span class="line"><span>├── agents/                   # [1] [2] one profile per agent: what it may do</span></span>
+<span class="line"><span>│   ├── team-orchestrator.toml</span></span>
+<span class="line"><span>│   ├── team-feature-worker.toml</span></span>
+<span class="line"><span>│   ├── team-repo-scout.toml</span></span>
+<span class="line"><span>│   └── team-quality-checker.toml</span></span>
+<span class="line"><span>├── skills/                   # [1] one skill per message from the player app</span></span>
+<span class="line"><span>│   ├── game-preparation/SKILL.md</span></span>
+<span class="line"><span>│   ├── team-orchestrator/SKILL.md</span></span>
+<span class="line"><span>│   └── team-recovery/SKILL.md</span></span>
+<span class="line"><span>├── bin/                      # programs that run during the match</span></span>
+<span class="line"><span>│   ├── runtime-server.mjs    # [3] the helper's server</span></span>
+<span class="line"><span>│   └── browser-*.mjs         # [5] page checks and screenshots</span></span>
+<span class="line"><span>├── src/                      # code the helper loads</span></span>
+<span class="line"><span>│   ├── runtime-session.mjs   # [3] the helper's logic</span></span>
+<span class="line"><span>│   ├── worker-launcher.mjs   # [3] the helper's record of each worker</span></span>
+<span class="line"><span>│   ├── kit.mjs               # [4] the kit, sent to each worker</span></span>
+<span class="line"><span>│   └── mutate.mjs            # [6] tests the workers' tests</span></span>
+<span class="line"><span>├── config/workers.json       # [7] settings</span></span>
+<span class="line"><span>├── contracts/                # [7] schemas</span></span>
+<span class="line"><span>├── docs/                     # [8] the match card and the playbook</span></span>
+<span class="line"><span>├── tests/                    # the pack's own tests, run between matches</span></span>
+<span class="line"><span>└── scripts/install.mjs       # copies the pack into the workspace before a match</span></span></code></pre>
+<p>Here is what each numbered part is and what it does during a match.</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
 <th>Part</th>
-<th>What it is</th>
-<th>Its job</th>
+<th>Where it lives</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>Orchestrator</td>
-<td>One agent session, started by the player app</td>
-<td>Reads the backlog, hands each item to a worker, merges, pushes, submits. It does not fix items itself</td>
+<td><code>agents/team-orchestrator.toml</code>, <code>skills/</code></td>
+<td>One agent session on Codex, the coding-agent platform the contest allows, started by the player app. It reads one skill per message: one to prepare the game (clone, build, create the slots of row 2), one to play it, one to recover after a restart. It reads the backlog, hands each item to a worker, and tells the helper when to merge and submit. It does not fix items itself</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Workers</td>
-<td>Subagents of that same session, in three profiles</td>
-<td>A feature worker owns one item from brief to commit. A scout investigates read-only and gives a second opinion. A checker verifies a finished item</td>
+<td>the other three files in <code>agents/</code></td>
+<td>Subagents of that same session. A feature worker owns one item from brief to commit. A scout investigates read-only and gives a second opinion. A checker verifies a finished item. Each worker gets a brief (the item, its slot, and a hand-off checklist) and runs in its own <strong>slot</strong>: one git worktree with its own app, port, and database, so workers never touch each other’s files or data</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Slots</td>
-<td>One git worktree per worker, with its own app, port, and database</td>
-<td>Workers run side by side without touching each other’s files or data</td>
+<td>Helper</td>
+<td><code>bin/runtime-server.mjs</code>, <code>src/runtime-session.mjs</code>, <code>src/worker-launcher.mjs</code></td>
+<td>A small local tool server in plain Node. It makes every call to the organizers’ server, writes the progress log, checks each hand-off, and submits. It keeps the credentials in memory only</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Helper</td>
-<td>A small local tool server, in plain Node</td>
-<td>Makes every call to the organizers’ server, writes the progress log, checks each hand-off, submits. It keeps the credentials in memory only</td>
+<td>Kit</td>
+<td><code>src/kit.mjs</code></td>
+<td>A short JavaScript toolkit the helper sends to each worker. One call replaces several steps: read files, run the checks, start the app, take a screenshot, fill the answer, hand off</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Kit</td>
-<td>A short JavaScript toolkit the helper serves to each worker</td>
-<td>One call replaces several steps: read files, run the checks, start the app, take a screenshot, fill the answer, hand off</td>
+<td>Browser scripts</td>
+<td><code>bin/browser-*.mjs</code></td>
+<td>Run by the helper when a worker asks for a page check or a screenshot</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Skills</td>
-<td>Three instruction files for the orchestrator</td>
-<td>One for preparing the game, one for playing it, one for recovering after a restart</td>
+<td>Mutation tool</td>
+<td><code>src/mutate.mjs</code></td>
+<td>Breaks the code on purpose to see if a worker’s tests notice</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Prompts</td>
-<td>One profile per agent, and a brief per item</td>
-<td>The profile says what the agent may do. The brief carries the item, its slot, and a hand-off checklist</td>
+<td>Settings and schemas</td>
+<td><code>config/workers.json</code>, <code>contracts/</code></td>
+<td>Switches for slots, time boxes, and holds. Our own schemas, not the organizers’: one for a worker’s result, one for a line of the progress log</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Config and contracts</td>
-<td>One settings file, and two schemas</td>
-<td>Switches for slots, time boxes, and holds. Schemas for a worker’s result and for a progress event</td>
+<td>Docs</td>
+<td><code>docs/</code></td>
+<td>Read by every agent: a one-page match card first, a playbook recipe when needed</td>
 </tr>
 </tbody>
 </table>
-<p>Three of those parts did most of the work.</p>
-<p><strong>Warm workers.</strong> A worker spawned when an item arrives starts late, because the orchestrator needs a turn to spawn it, and that turn can sit behind a context compaction. So the workers are spawned before the items and wait on the helper. In practice matches an item then reached its worker in about 20 seconds. Before, some waited over a minute.</p>
-<p><strong>The kit.</strong> A worker’s steps were not too many, they were too slow. Each hand-written command with long paths is one more model request. The kit turns a sequence into one call, so the worker spends its requests on the item, not on plumbing.</p>
-<p><strong>The hand-off gate.</strong> A worker’s word is not enough for the grader, so it is not enough for the helper either. On every hand-off the helper runs its own checks in code: is the evidence there, is the answer filled, does a fix come with a new test? A finding refuses the hand-off once, with the reason. Rules the model had to remember became rules the code enforces.</p>
-<p>The diagram shows one item passing through the pack.</p>
+<p>The diagram shows the same parts in use, with the same numbers: who starts whom, and who calls what.</p>
+<pre><code class="language-mermaid">flowchart TB
+    PL["Player app"] -- "starts, with its profile" --> OR["1 · Orchestrator&#x3C;br/>one skill per message:&#x3C;br/>prepare, play, recover"]
+    OR -- "spawns, each in its own slot" --> SA["2 · Subagents"]
+    DC[("8 · Docs&#x3C;br/>match card, playbook")] -. "read by every agent" .-> SA
+    OR -- "wait, merge, submit" --> HP["3 · Helper&#x3C;br/>hand-off gate, progress log,&#x3C;br/>credentials in memory"]
+    CF["7 · Settings, schemas"] -. "read at start" .-> HP
+    HP -- "sends 4 · the kit" --> SA
+    SA -- "kit calls: read, test, hand off" --> HP
+    HP -- "runs" --> BR["5 · Browser scripts&#x3C;br/>page checks, screenshots"]
+    HP -- "runs" --> MU["6 · Mutation tool&#x3C;br/>tests the tests"]
+    HP -- "calls" --> SV["Organizers' server"]
+</code></pre>
+<p>So every agent talks to the outside only through the helper. That is the one place where the rules can be enforced in code.</p>
+<p>Three ideas in this design did most of the work. Each one guards a different moment in the life of an item: before the work starts, during the work, and at the hand-off.</p>
+<p>Before the work starts, the cost is waiting. A worker spawned only when its item arrives starts late, because spawning needs a turn of the orchestrator, and that turn can be stuck behind other work. So we spawn the workers at the start of the match, and they wait on the helper. These are the <strong>warm workers</strong>. In practice matches an item then reached its worker in about 20 seconds. Before, some waited over a minute.</p>
+<p>During the work, the cost is steps. Most of a worker’s steps were plumbing, not thinking, and every hand-written command with long paths is one more request to the model. So the <strong>kit</strong> turns a sequence of steps into one call, run in one <strong>cell</strong> (a block of code the worker runs in one go). The worker spends its requests on the item, not on plumbing.</p>
+<p>At the hand-off, the cost is trust. A worker’s word is not enough for the grader, so it is not enough for the helper either.</p>
+<p>Two words matter here. A worker <strong>hands off</strong> its finished item to the helper, and the helper <strong>submits</strong> it to the organizers’ server.</p>
+<p>That is why the helper runs a <strong>hand-off gate</strong>: its own checks in code, on every hand-off. Is the evidence there? Is the answer filled in and valid against its schema? Does a fix come with a new test? A failed check sends the item back once, with the reason. So rules the model had to remember became rules the code enforces.</p>
+<p>The diagram shows one item passing through all three.</p>
 <pre><code class="language-mermaid">flowchart LR
     I["Item released"] --> W["Warm worker&#x3C;br/>already waiting&#x3C;br/>in its slot"]
     W --> K["Works through the kit&#x3C;br/>read, fix, test, evidence"]
     K --> G{"Hand-off gate&#x3C;br/>checks in code"}
     G -->|"Finding"| K
-    G -->|"Clean"| M["Orchestrator merges&#x3C;br/>and pushes"]
+    G -->|"Clean"| M["Orchestrator says go,&#x3C;br/>helper merges and pushes"]
     M --> S["Helper submits&#x3C;br/>answer and commit"]
     class G check
     classDef check fill:#fff4d6,stroke:#d9480f,stroke-width:2px
@@ -338,7 +390,7 @@
 </tr>
 <tr>
 <td>5</td>
-<td>We built our own copy of the contest, with a fake server and made-up exams, so we could run and score the pack any time. We also wrote the <strong>kit</strong>: a small set of functions a worker calls. One call reads files, another runs the tests, another takes a screenshot, another hands in the item. Before, the worker typed each shell command itself. And for an item whose answer is exact numbers, the helper now starts a second agent to compute the same answer separately, so the two can be compared</td>
+<td>We built our own copy of the contest, with a fake server and made-up exams, so we could run and score the pack any time. We also wrote the <strong>kit</strong>: a small set of functions a worker calls. One call reads files, another runs the tests, another takes a screenshot, another hands off the item. Before, the worker typed each shell command itself. And for an item whose answer is exact numbers, the helper now starts a second agent to compute the same answer separately, so the two can be compared</td>
 <td>An item was slow because it took many steps, and each step is one request to the model. Most steps were not thinking. They were re-reading files and running commands</td>
 </tr>
 <tr>
@@ -353,320 +405,499 @@
 </tr>
 <tr>
 <td>8</td>
-<td>The helper now watches every deadline. 240 seconds before an item’s deadline, it hands in what the worker has proven so far. 75 seconds before, it submits the best version it holds. An incident is handed in as soon as its fix and its test pass, without the slower checks. Workers run their code on the organizers’ official test data and keep the output as evidence. And every test must keep its data inside the committed code</td>
+<td>The helper now watches every deadline. 240 seconds before an item’s deadline, it hands off, for the worker, what is proven so far. 75 seconds before, it submits the best version it holds. An incident is handed in as soon as its fix and its test pass, without the slower checks. Workers run their code on the organizers’ official test data and keep the output as evidence. And every test must keep its data inside the committed code</td>
 <td>In one match an item scored zero because it was handed in 1 second late. In another, a test read a file that the grader does not have, so it failed there</td>
 </tr>
 <tr>
 <td>9</td>
-<td>We told the workers they are racing other teams: do what the helper says at once, and hand in early. We removed steps that take time and earn no points, such as a full type check. We added two rules: zoom in to read numbers from a document image, and compute an answer with a script, not by hand. And we fixed our log search to match how the organizers’ server really searches</td>
+<td>We told the workers they are racing other teams: do what the helper says at once, and hand off early. We removed steps that take time and earn no points, such as a full type check. We added two rules: zoom in to read numbers from a document image, and compute an answer with a script, not by hand. And we fixed our log search to match how the organizers’ server really searches</td>
 <td>The result: three practice matches in a row with every item submitted, then the official match at 779 of 1000, first of 8 teams</td>
 </tr>
 </tbody>
 </table>
-<p>The lesson after the official match sets the next step. The points still lost all sit where the agent must do by itself what the helper could do in code: gathering the data for an incident, judging its own test suite, and finding every rule in the knowledge base.</p>
-<h3 id="the-problems-we-hit">The problems we hit</h3>
-<p>Now let me tell you which problems we hit on the way, and what each one cost.</p>
+<p>Each row above answers a problem we hit. But a list of versions does not show which kinds of problem keep coming back, and the kind is what tells you how to find the next one.</p>
+<h3 id="six-kinds-of-problem-and-how-each-cost-points">Six kinds of problem, and how each cost points</h3>
+<p>So let us sort the problems we hit while building the pack by kind, and see how each kind led to lost points. We count 15 problems that cost points or time, from the first practice match to the official one. The chart shows how many fall into each kind.</p>
+<pre><code class="language-mermaid">pie showData
+    title The 15 problems, by kind
+    "Agent behaviour" : 4
+    "Load" : 3
+    "Our own changes" : 3
+    "Availability" : 2
+    "Deadlines" : 2
+    "Credentials" : 1
+</code></pre>
+<p>So only 4 of the 15 problems were about the agent not doing what it was told. The other 11 came from the setup around the agent: many agents at once, real services, a clock, our own changes, and secrets. No prompt can reach those. Each kind shows up in its own way and needs its own fix, as the table shows.</p>
 <table>
 <thead>
 <tr>
-<th>#</th>
-<th>Problem</th>
-<th>What happened</th>
-<th>Root cause</th>
-<th>Cost</th>
-<th>Solution</th>
+<th>Kind</th>
+<th>What it looks like</th>
+<th>How to detect it</th>
+<th>How to resolve it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>A worker’s “done” taken as fact</td>
-<td>A worker built an invoice export. One invoice came out as “overdue” while the app’s screen showed it as “sent”. The worker saw the mismatch, wrote it into its record, and kept its own value</td>
-<td>The export recomputed the status from today’s date, as one knowledge-base rule suggests. The task wanted the status the app stores and shows. Nothing made the worker settle the conflict before handing off</td>
-<td>40 points, the only loss in a 960 match</td>
-<td>A self-check before each hand-off: output against the screen, against the official test data, with fresh evidence. Later, a second agent computes exact answers on its own</td>
+<td><strong>Agent behaviour</strong></td>
+<td>The prompt says it, and the agent does something else or stops early</td>
+<td>Read the agent’s own session after the match. The deciding fact is often already written there</td>
+<td>Move the rule into code: the helper does it, or the gate checks it</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Finished work never sent</td>
-<td>Two items were right and never reached the grader. One had its answer at minute 21 and an 8-minute deadline. The other was done, merged, and held</td>
-<td>For the first, the helper merged the commit, the push failed, and nothing retried it. For the second, one test failed once under load, so the gate passed the decision to the orchestrator. The orchestrator was down: the proxy had moved it to an account whose login was revoked</td>
-<td>190 points: 50 for the missed deadline, 140 for the held item</td>
-<td>The helper retries a failed push, reruns once a suite that failed once, and hands waiting items to workers without the orchestrator</td>
+<td><strong>Load</strong></td>
+<td>Works with one agent, breaks with ten: crashes, refusals, slow starts</td>
+<td>Run at the full number of workers, on the largest data. It never shows in a small test</td>
+<td>Give each shared resource a queue, a budget, or an owner. Wait and retry when refused</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Credentials written to a file</td>
-<td>At the start of a match the host’s safety review refused the helper’s first tool call. The team never started</td>
-<td>The helper wrote the whole start message to a session file, password and API key included, and the tool’s description said so</td>
-<td>A whole match: 0 points</td>
-<td>Credentials stay in memory and reach workers through their environment. The file holds only fields that are not secret</td>
+<td><strong>Availability</strong></td>
+<td>A service we depend on stops answering: the model, the orchestrator, a git push</td>
+<td>Test each service before the match, and watch for an item where nothing happens for minutes</td>
+<td>A backup model, a retry, and a helper that acts without the orchestrator</td>
 </tr>
 <tr>
-<td>4</td>
-<td>Fixes that broke their neighbours</td>
-<td>Eight versions in a row never beat the one before them. On one day, two fixes each caused a new loss: one made preparation skip a login, the other made three places read “the log exists” as “the step finished”</td>
-<td>Each change was judged only against its own target. Its unit tests were green because they covered the new code, not the code that reads what it changed</td>
-<td>Days of work, and trust in each new version</td>
-<td>One change per version, run twice on a graded run. Before a change, list every place that reads what it touches. A fresh reviewer reads the diff</td>
+<td><strong>Deadlines</strong></td>
+<td>Good work arrives seconds too late, or a step no grader reads eats the minutes</td>
+<td>Measure each item from release to submission against its deadline</td>
+<td>Always keep a valid answer ready. The helper hands off for the worker at a mark before the deadline</td>
 </tr>
 <tr>
-<td>5</td>
-<td>The orchestrator’s memory</td>
-<td>A wave of four ordinary items opened, and their workers began 2 minutes 15 seconds later. An incident in the same wave reached its waiting worker in 24 seconds</td>
-<td>Ordinary items needed an orchestrator turn to spawn a worker. That turn sat behind a 64-second context compaction, which fell exactly on the wave</td>
-<td>Over 2 minutes on four items, in a 40-minute match</td>
-<td>Every worker is spawned at the start and waits on the helper, as incident workers already did. An item goes straight to a waiting worker</td>
+<td><strong>Our own changes</strong></td>
+<td>A change of ours breaks something: a fix breaks a neighbour, a check is switched off, a test passes for us and fails for the grader</td>
+<td>Score the whole run, twice, after every change. Compare our result with the grader’s on the same commit</td>
+<td>One change per version. List every place that reads what a change touches</td>
 </tr>
 <tr>
-<td>6</td>
-<td>One agent took the others down</td>
-<td>The session’s code host ended for every agent at once. Cells in flight were lost and every agent’s kit was gone. Three times in one match</td>
-<td>The host exits when one cell starts more than 128 tool calls at once. Incident workers were pulling 144, 192, or 320 log queries in parallel</td>
-<td>Every running agent had to reload and redo its last step, on the incident waves</td>
-<td>The kit puts every tool call of a cell through one queue, 32 in flight, 24 of them for bulk pulls</td>
-</tr>
-<tr>
-<td>7</td>
-<td>The organizers’ rate limit</td>
-<td>Two agents sent log searches one after another at the same time, and most were refused. A third agent’s single call was refused too</td>
-<td>The organizers limit a team’s calls per time. The helper did not wait or try again, and the kit returned the refusal as if it were data</td>
-<td>Broken cells and lost minutes on incidents, where rank is by who submits first</td>
-<td>The helper waits as long as the refusal says and sends the call again, with one paced gate for all agents. The kit throws if it still fails</td>
-</tr>
-<tr>
-<td>8</td>
-<td>An item with a 15-minute deadline</td>
-<td>The same kind of item lost points three matches in a row. First it was handed off 1 second after its deadline, with the page, report, and export built 9 minutes earlier. Then it went in half done. Then the worker’s right answer came 9 seconds after the helper had closed its run</td>
-<td>The item depended on another item’s fix, which landed late. The worker committed nothing until the end. And the helper’s last-minute hand-off ended the run, so the worker’s better answer had no slot</td>
-<td>0 of 70, then 20, then 30</td>
-<td>Four minutes before a deadline the helper hands in what is proven by evidence and keeps the run open. The worker hands in again if it gets further</td>
-</tr>
-<tr>
-<td>9</td>
-<td>The pack’s own procedure</td>
-<td>Items spent minutes on steps no grader reads: a type check of whole packages, a test of the tests, a self-check round, long engineering records</td>
-<td>The hand-off gate enforced the pack’s procedure, not the item’s grading section</td>
-<td>Minutes per item, and rank on every item with a deadline</td>
-<td>The gate blocks only what feeds a check in the item’s grading. Everything else is a note, never a refusal</td>
-</tr>
-<tr>
-<td>10</td>
-<td><strong>Workers ignored the helper</strong></td>
-<td>“Take the capture NOW” was sent at minute 1.5 and never done. Two incident workers recounted answers a second agent had already sent them. Others kept working after “time is up”</td>
-<td>Stronger wording does not change what an agent does next. The agent follows its own plan and its built-in instructions first</td>
-<td>The page cases of one item, and minutes on two incidents</td>
-<td>What must happen is done by the helper itself: it takes the capture, and it hands in at the deadline mark</td>
-</tr>
-<tr>
-<td>11</td>
-<td>A test that passed only at home</td>
-<td>A worker’s test passed on my machine and failed on the grader’s checkout, for the item that wrote it and for two others that ran the same suite</td>
-<td>The test read its data from a folder that is never committed. The brief itself had pointed the worker at the helper’s copy and said nothing about where test data must live</td>
-<td>31 points over three items, from one file</td>
-<td>A test carries its own data inside the committed source</td>
-</tr>
-<tr>
-<td>12</td>
-<td><strong>Official match: incident answers late</strong></td>
-<td>One worker wrote its fix in the first minute, then spent 5.2 minutes in a single log pull over a month, with no service filter. Another was inside a 115-second analysis when the helper handed in its empty template. One named the root cause in a message and never wrote it into the answer file</td>
-<td>The worker gathers everything first and answers last, and no gathering step has a budget. What it knows lives only in its context. The log pull had been fixed two hours earlier, but tested only on six days of one service</td>
-<td>71 points on two incidents</td>
-<td></td>
-</tr>
-<tr>
-<td>13</td>
-<td><strong>Official match: tests with no large-volume case</strong></td>
-<td>The grader ran my test suites on code broken only for large inputs: hundreds of order lines, thousands of units, large amounts. The suites stayed green</td>
-<td>The brief asked for one test per numbered rule, on typical input. The check that breaks code on purpose and expects a red test had been switched off for speed</td>
-<td>63 points over 7 items</td>
-<td></td>
-</tr>
-<tr>
-<td>14</td>
-<td><strong>Official match: knowledge base read in part</strong></td>
-<td>One worker saw 17 clearance items in the data and never searched “clearance”. Another missed two sections of a work instruction: a request is handled once, and one office’s requests are not handled at all</td>
-<td>The worker stops searching once it has enough to compute. It reads what its first searches return, and the search returns only the best few articles</td>
-<td>68 points on two tasks</td>
-<td></td>
+<td><strong>Credentials</strong></td>
+<td>A secret ends up where a safety review or another agent can see it</td>
+<td>Search the files and tool descriptions for secrets before a match</td>
+<td>Keep secrets in memory and pass them through the environment</td>
 </tr>
 </tbody>
 </table>
-<p>The rows in bold are the ones we have not fixed. Row 10 is only partly fixed: the helper now does two things itself, but a worker can still ignore any other message. Rows 12 to 14 come from the official match, which ended at 779 of 1000, first of eight teams. They are the 202 points that were our own fault, and each has a fix written down but not yet built.</p>
-<p>Read down the Fix column and one direction shows. A rule starts in a prompt, costs points, and moves into code.</p>
-<h3 id="six-factors-that-helped-us-win">Six factors that helped us win</h3>
-<p>The official match had 17 items in 40 minutes. We submitted all 17, the last at minute 34, and scored <strong>779 of 1000, first of 8 teams</strong>, 12 points ahead of the second. It used 198 credit, with no violation recorded.</p>
+<p>Here are the 15 real cases. Each one names what was seen, then the gap in the pack behind it, which is often different from what the agent did. Rows 3, 4, and 12 come from the official match, and their fixes are planned but not built.</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Factor</th>
-<th>Role</th>
-<th>Supporting numbers from the official match</th>
+<th>Kind</th>
+<th>What happened</th>
+<th>Root cause</th>
+<th>Cost</th>
+<th>Fix</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>Working in parallel</strong> (9 worker slots, at most 10 threads)</td>
-<td>Enough capacity to finish the whole backlog in time</td>
-<td>17 items submitted in 34 minutes. One after another, that cannot be done</td>
+<td>Agent behaviour</td>
+<td>An item asked for an invoice export. For one invoice, the export said “overdue” while the app’s screen said “sent”. The worker noticed the mismatch, wrote it in a note, and submitted its own value. The grader expected “sent”</td>
+<td><strong>Nothing made the worker settle a conflict before handing off.</strong> It had followed one knowledge-base rule that recomputes the status from today’s date</td>
+<td>40 points, the only loss in a match that scored 960 of 1000</td>
+<td>A self-check before each hand-off: output against the screen and the official test data. Later, a second agent computes exact answers on its own (it did not help: lesson 8)</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>Warm workers</strong></td>
-<td>Items and incidents reach a worker in seconds, without waiting for the orchestrator’s turn</td>
-<td>After wave 1, workers started within 0.2 to 1.1 minutes. On two incidents we were the first to submit</td>
+<td>Agent behaviour</td>
+<td>The helper sent “take the screenshot NOW” at minute 1.5, and it never happened. Two incident workers recounted answers a second agent had already sent them. Others kept working after “time is up”</td>
+<td><strong>Nothing in code enforced the helper’s messages.</strong> The agent follows its own plan and its platform’s built-in instructions first</td>
+<td>The page checks of one item, and minutes on two incidents</td>
+<td>Partly fixed: the helper takes the screenshot and hands off at the deadline mark itself. A worker can still ignore any other message</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>The kit</strong></td>
-<td>The worker works in code inside one cell, not one shell command at a time, so each item takes fewer steps</td>
-<td>Plausible from earlier measurements. This match has no separate measurement of it</td>
+<td>Agent behaviour</td>
+<td>Official match, two incidents. The first worker wrote its fix in the first minute, then spent 5.2 minutes in one log pull over a whole month, from every service. It named the root cause in a message but never in its answer file. The second worker was still in a 115-second analysis when the helper handed in its answer with the figures still empty</td>
+<td><strong>No rule said “write the answer first”, and no gathering step had a time budget.</strong> What the worker knew lived only in its context</td>
+<td>71 points on two incidents</td>
+<td>Planned: the helper gathers and narrows the incident’s logs, and the worker saves each answer field as soon as it knows it</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>The strongest allowed model</strong> (workers at the highest reasoning effort)</td>
-<td>The quality of each step</td>
-<td>Not an advantage of ours alone: the model is on the organizers’ allowed list, and any team could use it</td>
+<td>Agent behaviour</td>
+<td>Official match. One worker saw 17 “clearance” products in the data and never searched the knowledge base for “clearance”. Another missed two sections of a work instruction: a request is handled only once, and one office’s requests are not handled at all</td>
+<td><strong>Nothing asked the worker to follow every rule to its source, and nothing checked which sources it used.</strong> The search returns only the top few articles</td>
+<td>68 points on two tasks</td>
+<td>Planned: the helper follows every reference in the knowledge base</td>
 </tr>
 <tr>
 <td>5</td>
-<td><strong>A helper in code</strong></td>
-<td>It hands out work, integrates, submits, and submits for the worker when time is nearly up, so every item has a submission</td>
-<td>Two items were handed off at the deadline mark and got full points. Two incidents were submitted for the worker and kept the 62 points for their code fix, while the winning margin was only 12 points</td>
+<td>Load</td>
+<td>A wave opened four ordinary items. Their workers started 2 minutes 15 seconds later, while an incident in the same wave reached its waiting worker in 24 seconds</td>
+<td><strong>Ordinary workers were spawned only on an orchestrator turn</strong>, and that turn sat behind a 64-second context compaction (the platform pausing the agent to summarize its full memory)</td>
+<td>Over 2 minutes on four items, in a 40-minute match</td>
+<td>Warm workers for every item, not only incidents</td>
 </tr>
 <tr>
 <td>6</td>
-<td><strong>The measure-then-fix loop</strong> (real matches and the arena, always fixed at the general level)</td>
-<td>The road that led to the five factors above</td>
-<td>About 70 versions in two weeks. The faults that once cost 190, 80, and 70 points in practice matches did not come back</td>
+<td>Load</td>
+<td>Three times in one match, the code host (the process that runs the agents’ cells) stopped for every agent at once. All work in progress and every agent’s kit were lost</td>
+<td><strong>Nothing limited the tool calls one cell could start at once.</strong> The host exits above 128, and incident workers sent 144 to 320 log queries in parallel</td>
+<td>Every agent redid its last step, on the incident waves</td>
+<td>The kit sends all tool calls of a cell through one queue, 32 at a time</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Load</td>
+<td>Two agents searched the logs at the same time, and most searches were refused. A third agent’s single call was refused too</td>
+<td><strong>The helper neither waited nor retried after “too many requests”</strong>, and the kit passed the refusal on as if it were data</td>
+<td>Broken cells and lost minutes on incidents, where rank is by who submits first</td>
+<td>The helper waits as long as the refusal says, through one shared queue for all agents</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Availability</td>
+<td>Two items were finished and right but never reached the grader. One missed its deadline. The other was merged and then held</td>
+<td><strong>The push failed once and nothing retried it.</strong> For the held item, one test failed once under load, so the gate asked the orchestrator. The orchestrator was down: the proxy that routes its model calls had moved it to an account whose login was revoked</td>
+<td>190 points: 50 for the missed deadline, 140 for the held item</td>
+<td>The helper retries a push, reruns a suite that failed once, and hands out items without the orchestrator</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Availability</td>
+<td>The model answered “overloaded”, and the whole match stood still</td>
+<td><strong>No backup model</strong></td>
+<td>A whole match</td>
+<td>Workers switch to the next allowed model by themselves, and we test the model before each match</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Deadlines</td>
+<td>One item with a 15-minute deadline lost points in three matches. First its page, report, and export were built 9 minutes before the deadline but handed off 1 second late. Then it went in half done. Then the right answer came 9 seconds after the helper had closed the run</td>
+<td><strong>The worker committed nothing until the end, and the helper’s last-minute hand-off closed the run.</strong> The item also waited on another item’s fix, which landed late</td>
+<td>Scored 0, then 20, then 30 of 70</td>
+<td>Four minutes before a deadline, the helper hands off what is proven and keeps the run open for a better answer</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Deadlines</td>
+<td>Items spent minutes on steps no grader reads: a type check of whole packages, a test of the tests, a self-check round, long engineering notes</td>
+<td><strong>The gate enforced our own procedure, not the item’s grading</strong></td>
+<td>Minutes per item, and rank on every item with a deadline</td>
+<td>The gate blocks only what a check in the item’s grading needs</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Our own changes</td>
+<td>Official match. The grader ran our test suites on code broken only for large inputs: hundreds of order lines, thousands of units, large amounts. The suites stayed green</td>
+<td><strong>The brief asked for one test per rule on typical input, and the mutation check had been switched off for speed</strong></td>
+<td>63 points over 7 items</td>
+<td>Planned: the helper measures how many broken versions a suite catches before the hand-off</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Our own changes</td>
+<td>For eight versions in a row, each version fixed the item it aimed at but scored no higher overall. On one day, one fix made preparation skip a login. Another changed the progress log, and the helper then marked three steps as finished too early</td>
+<td><strong>Each change was tested only on the new code, never on the code that reads what it changed.</strong> After the second fix, three places took “a log line exists for this step” to mean “this step is finished”</td>
+<td>Days of work, and trust in each new version</td>
+<td>One change per version, run twice. A fresh reviewer reads the diff</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Our own changes</td>
+<td>A worker’s test passed on our machine and failed on the grader’s checkout, for its own item and for two others that ran the same suite</td>
+<td><strong>The test read its data from a folder that is never committed</strong>, and the brief had pointed the worker at that folder</td>
+<td>31 points over three items, from one file</td>
+<td>A test carries its own data inside the committed code</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Credentials</td>
+<td>At the start of a match, the platform’s safety review (an automatic check of each tool call) refused the helper’s first tool call, so the team never started</td>
+<td><strong>The helper wrote the whole start message, password and API key included, to a session file</strong>, and its tool description said so</td>
+<td>A whole match: 0 points</td>
+<td>Secrets stay in memory and reach workers through their environment</td>
+</tr>
+</tbody>
+</table>
+<p>Read down the Root cause column and one pattern shows. Almost every cause is a gap in the pack, not a weak model: a rule that lived only in a prompt, a shared resource with no limit, a step with no retry.</p>
+<h3 id="six-factors-that-helped-us-win">Six factors that helped us win</h3>
+<p>Those fixes add up to the pack that won the official match. Here are the six factors behind that result, and why we think each one mattered.</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Working in parallel</strong> (9 worker slots, at most 10 threads: a thread is one running agent, and the platform allows 10 per session)</td>
+<td>Enough capacity to finish the whole backlog in time: all 17 items were submitted by minute 34 of 40. One after another, that cannot be done</td>
+</tr>
+<tr>
+<td><strong>2. Warm workers</strong></td>
+<td>Items and incidents reach a worker without waiting for the orchestrator’s turn. After wave 1, workers started within 0.2 to 1.1 minutes (12 to 66 seconds), and on two incidents we were the first team to submit</td>
+</tr>
+<tr>
+<td><strong>3. The kit</strong></td>
+<td>The worker works in code inside one cell, not one shell command at a time, so each item takes fewer steps. This is plausible from earlier measurements, but the official match has no separate measurement of it</td>
+</tr>
+<tr>
+<td><strong>4. The strongest allowed model</strong> (workers at the highest reasoning effort)</td>
+<td>It sets the quality of each step. It is not an advantage of ours alone: the model is on the organizers’ allowed list, and any team could use it</td>
+</tr>
+<tr>
+<td><strong>5. A helper in code</strong></td>
+<td>It hands out work, integrates, and submits, including for a worker when time is nearly up, so every item has a submission. Two items were handed off at the deadline mark and got full points. Two incidents were submitted for their workers and kept 62 points for their code fix, while the winning margin was only 12 points</td>
+</tr>
+<tr>
+<td><strong>6. The measure-then-fix loop</strong> (real matches and the arena, always fixed at the general level)</td>
+<td>It is the road to the other five, and the next section shows how it works: about 70 versions in two weeks. The faults that once cost 190, 80, and 70 points in practice matches did not come back</td>
 </tr>
 </tbody>
 </table>
 <p>The first four factors are “work fast and get it done”. The fifth is “never score zero”. The sixth is how we got the other five. The numbers support factors 1, 2, and 5 most clearly.</p>
 <p>We have no test that isolates each factor in a real match, and we do not know the other teams’ packs. So these are factors with evidence behind them, not proven causes.</p>
-<p><strong>What we did not get done.</strong> We still lost 221 points. 202 came from three fault classes of our own pack: incidents submitted with empty fields (71), test suites that did not catch the grader’s broken versions (63), and missing business rules (68). The other 19 came from submitting incidents after another team.</p>
+<p><strong>What we did not get done.</strong> We still lost 221 of the official match’s 1000 points. 202 came from three faults of our own pack: problems 3, 4, and 12 above (71, 68, and 63 points). The other 19 came from submitting incidents after another team.</p>
 <p>All three fault classes sit where the agent still has to do by itself what the helper could do in code. So the next step is to widen the fifth factor: the helper gathers and narrows the data for an incident, measures how well a test suite catches faults, and follows every rule in the knowledge base to its source.</p>
+<p>Here is the whole match in one picture. It puts the organizers’ parts from the first section and the pack’s parts from this one in time order: who talks to whom, from preparation to the score. The boxes show what runs on the organizers’ server, what runs on the team’s machine, and the team’s repo between them.</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    box rgba(66,133,244,0.10) Organizers' server
+        participant GM as Game master
+        participant KB as Company tools&#x3C;br/>(knowledge base, data, logs)
+        participant GR as Grader
+    end
+    box rgba(52,168,83,0.10) Team's machine
+        participant PL as Player app
+        participant OR as Orchestrator
+        participant HP as Helper
+        participant WK as Worker
+    end
+    participant RP as Team's repo
+
+    rect rgba(128,128,128,0.08)
+    note over GM,RP: Preparation, before the clock starts
+    PL->>OR: prepare the game
+    OR->>RP: clone the codebase
+    OR->>OR: install, build, run the baseline tests
+    OR->>PL: environment ready
+    PL->>GM: preparation complete
+    end
+
+    rect rgba(52,168,83,0.08)
+    note over GM,RP: Play: steps 9 to 27 repeat for every item of every wave
+    GM-->>PL: the match starts, a wave opens
+    PL->>OR: start the game
+    OR->>WK: spawn workers, each in its own slot, waiting
+    HP->>GM: start work on a new item
+    GM-->>HP: brief, submit template, schema, test cases
+    HP->>WK: hand the item to a waiting worker
+    WK->>HP: ask for rules, data, logs
+    HP->>KB: search the knowledge base, fetch data and logs
+    KB-->>HP: articles, test data, log entries
+    HP-->>WK: the results
+    WK->>WK: fix the code, run tests, take evidence, fill submit.json
+    WK->>HP: hand off
+    HP->>HP: hand-off gate checks
+    HP->>OR: item ready
+    OR->>HP: merge and submit
+    HP->>RP: commit and push
+    HP->>GM: submit the answer and the commit
+    GM-->>HP: receipt: accepted, score pending
+    GM->>GR: grade this commit
+    GR->>RP: check out that exact commit
+    GR->>GR: schema first, then the item's checks
+    GR-->>GM: score per check, with reasons
+    note over PL: all through play, the player app watches for violations and counts tokens
+    end
+
+    rect rgba(234,67,53,0.08)
+    note over GM,RP: End
+    GM-->>PL: time is up, the match is finished
+    PL->>OR: stop the whole agent tree
+    end
+</code></pre>
+<p>Many of those arrows were once places where we lost points: a worker that started late, a refused call, a push that failed and was never retried. The loop in the next section is how we found them and fixed them.</p>
 <h2 id="the-loop-that-turned-lost-points-into-fixes">The loop that turned lost points into fixes</h2>
-<p>The pack did not get better because I had good ideas. It got better because the contest gives a clear score, and I built a loop around that score. The grader computes the score, per check, on the exact commit, and says why each check failed. So every change to the pack could be judged by a number that nobody on the team can argue with.</p>
-<p>The loop has five steps. The diagram shows them in order, and where a change is kept or thrown away.</p>
+<p>The sixth factor, the loop, is the one that built the other five. It works because the contest gives a clear score. The grader scores every check on the exact commit and gives the reason for every check that fails. So every change to the pack could be judged by a number that nobody on the team could argue with.</p>
+<p>Here is how we designed the loop. It has eight steps and three gates, and the diagram shows where a change is kept and where it goes back.</p>
 <pre><code class="language-mermaid">flowchart LR
-    A["1. Collect&#x3C;br/>every match: items, data,&#x3C;br/>grades, agent logs"] --> B["2. Replay offline&#x3C;br/>a fake game server&#x3C;br/>and a grader of our own"]
-    B --> C["3. Trace each lost point&#x3C;br/>to its root cause,&#x3C;br/>fix the whole class"]
-    C --> D{"4. One change per version,&#x3C;br/>run twice: did the&#x3C;br/>score go up?"}
-    D -->|"No"| X["Throw the&#x3C;br/>change away"]
-    X --> C
-    D -->|"Yes"| E["5. Practice match&#x3C;br/>against other teams"]
-    E -->|"new lost points"| A
-    class D check
+    A["1. After a match&#x3C;br/>collect items, data,&#x3C;br/>grades, agent logs"] --> B["2. Deep review&#x3C;br/>trace each lost point&#x3C;br/>to its root cause"]
+    B --> C["3. Ideas and&#x3C;br/>hypotheses&#x3C;br/>a general fix"]
+    C --> N{"4. Is it generic?&#x3C;br/>discuss and&#x3C;br/>argue against it"}
+    N -->|"No"| C
+    N -->|"Yes"| D{"5. Does it work?&#x3C;br/>offline copy,&#x3C;br/>run twice"}
+    D -->|"No"| C
+    D -->|"Yes"| E["6. Apply it&#x3C;br/>build a new&#x3C;br/>pack version"]
+    E --> F["7. Run a practice&#x3C;br/>match against&#x3C;br/>other teams"]
+    F --> G{"8. Better?"}
+    G -->|"Yes"| H["Keep it"]
+    G -->|"No"| B
+    H -->|"next match"| A
+    class N,D,G check
     classDef check fill:#fff4d6,stroke:#d9480f,stroke-width:2px
 </code></pre>
-<p><strong>1. Collect the matches and their backlogs.</strong> After every match I saved everything: the text of each item, the knowledge-base articles, the test data, the grader’s result for each check, and the full log of every agent. A lost point is only useful if you can go back and see exactly what the agent did in the minute it lost it.</p>
-<p><strong>2. Replay a match offline.</strong> A real match needs the organizers’ server and other teams, and practice slots are limited. So I built a copy of the contest: a fake game server that opens the items in waves, and a grader that scores the result the way the real one does. Now any change to the pack can be run and scored on a saved exam, any time, before the next real match.</p>
-<p><strong>3. Trace each lost point to its root cause.</strong> For every lost check I asked why, until the answer was about the pack and not about the item. “The worker forgot the screenshot” is not a cause. “Nothing checks that the evidence exists before hand-off” is one. Then I fixed that cause for every exam, never as a patch for one item, because the next match has different items.</p>
-<p><strong>4. One change per version, run twice.</strong> Each version changes one thing. I run it twice on a graded exam, because the same pack can score differently from one run to the next. I keep the change only if the whole score goes up, not only the item I was fixing.</p>
-<p><strong>5. Test in a real practice match.</strong> The offline copy is not the real thing. It has no other teams, no real rate limit, and no real clock pressure. So a version that passes offline still has to hold in a practice match against other teams. Whatever it loses there goes back to step 1.</p>
-<p>The loop has limits, and each one cost me points before I learned it.</p>
+<p><strong>1. After a match, collect everything.</strong> We saved the text of each item, the knowledge-base articles, the test data, the grader’s result for each check, and the full log of every agent. A lost point is only useful if you can go back and see exactly what the agent did in the minute it lost it.</p>
+<p><strong>2. Review each issue deeply.</strong> For every lost check we asked why, until the answer was about the pack and not about the item. “The worker forgot the screenshot” is not a root cause. “Nothing checks that the evidence exists before hand-off” is one.</p>
+<p><strong>3. Turn the root cause into ideas and hypotheses.</strong> Each idea is a fix for the whole class of fault, for every exam, never a patch for one item, because the next match has different items. Each one also states what it should change: “if the gate checks the evidence, the screenshot loss goes away”.</p>
+<p><strong>4. Ask whether it is generic, and argue against it.</strong> A fix that only matches the case it came from is the most dangerous kind, because it looks like progress. So before any test, each idea goes through a discussion, where a second voice, a person or a fresh reviewer agent, argues against it.</p>
+<p>The counter-arguments are always the same. Does this help only the item it came from? What would it do on a codebase, a stack, or an exam we have not seen? An idea passes only if it holds for every codebase, serves the targets of score, credit, and time, and works the same in practice and in a real match. If not, it goes back to step 3.</p>
+<p><strong>5. Check that it works, offline.</strong> A real match needs the organizers’ server and other teams, and practice slots are limited. So we built a copy of the contest: a fake game server that opens the items in waves, and a grader that scores the result the way the real one does.</p>
+<p>We run each idea twice on a saved exam, because the same pack can score differently from one run to the next. An idea passes only if the whole score goes up, not only the item it was meant to fix. If not, it goes back to step 3.</p>
+<p><strong>6. Apply it and build the pack.</strong> A passing idea becomes a new version of the pack. Each version changes one thing, so a change in the score points to one cause.</p>
+<p><strong>7. Run it in a practice match.</strong> The offline copy is not the real thing. It has no other teams, no real rate limit, and no real clock pressure. So the new version still has to hold in a practice match against other teams.</p>
+<p><strong>8. Keep it if it is better.</strong> If the version scores better, we keep it, and its next match starts the loop again at step 1. If not, its lost points go back to step 2 for a deeper review.</p>
+<p>The loop has limits, and each one cost us points before we learned it.</p>
 <ul>
-<li><strong>A change judged only against its own target looks good and is not.</strong> Eight versions in a row fixed their item and never beat the version before them. That is why step 4 scores the whole run.</li>
-<li><strong>One run is not a measurement.</strong> The same item scored 100 in one run and 36 in another, on the same model. That is why step 4 runs twice.</li>
+<li><strong>A change judged only against its own target looks good and is not.</strong> Eight versions in a row fixed their item and never beat the version before them. That is why step 5 scores the whole run.</li>
+<li><strong>One run is not a measurement.</strong> The same item scored 100 in one run and 36 in another, on the same model. That is why step 5 runs twice.</li>
 <li><strong>The loop only fixes what a score has already shown.</strong> No practice exam punished test suites that had no large-volume case. The official match did, and it cost 63 points.</li>
+<li><strong>A fix that fits one case is worse than no fix.</strong> A later version of the pack removed several rules that had each come from one case. One was a hand-off refusal whose word lists had been tuned until they flagged exactly one match’s three sentences. Another refusal had one hit in 24 real hand-offs: the item it came from. None of them fired in the next lab or practice match. That is why step 4 comes before any test.</li>
+<li><strong>A rule can fit every exam you have seen and still fail the next one.</strong> The pack’s match card told every agent “Nobody can be asked anything”. That was true on every exam until the first one where a rule’s owner could be asked. There, workers guessed instead of asking, and one item lost 106 points. That is why step 4 asks about exams we have not seen.</li>
 <li><strong>A fix tested on an easy case is not tested.</strong> The log search was fixed and checked on six days of logs from one service. In the official match the workers asked for a month from every service.</li>
 </ul>
-<p>So a clear score makes the loop possible. What makes it work is scoring the whole run, twice, on a case harder than the friendly one.</p>
+<p>So a clear score makes the loop possible. What makes it work is a fix that holds beyond its own case, scored on the whole run, twice, on a case harder than the friendly one.</p>
 <h2 id="what-the-matches-taught-us">What the matches taught us</h2>
 <p>These are the lessons we took from the match records, the reviews after each match, and the grading of the official match. Some we are sure of, because they repeated many times. Others come from one run only, and I say so.</p>
 <h3 id="about-the-model">About the model</h3>
-<p><strong>1. Balance rules in code against work given to the model.</strong> Code runs the same way every time and costs no tokens, but it only knows the cases its author thought of. The model can handle a case nobody planned for, but it can forget an instruction. Faults we fixed in code never came back. A fault we fixed only with an instruction came back twice: 16 points, then 63. But a wrong rule in code is wrong on every item at once, and that hurt us too. So code gets the mechanical parts, the model gets the judgment, and a rule may only block an item over something the grader scores.</p>
-<p><strong>2. The newer model (gpt-6.1-sol) was both better and cheaper than the older one (gpt-6-sol).</strong> Same pack, same exam: 963 points against 853, and 176 credit against 325. It needs fewer steps per item, each step answers faster, and its cached input costs half. The downside is that it is often overloaded, so we test it before each match and keep a backup model ready. This is one run on each side. Whether each of its steps is more often right, and how it compares with another vendor’s model, we have not measured.</p>
-<p><strong>3. Time is the number of steps times the seconds per step.</strong> A higher reasoning effort makes each step slower, but it cuts the number of steps by more. On one incident, the highest effort took 12 requests where it had taken 28. Each request took 11 seconds, up from 6, and the total still fell from 2.8 minutes to 2.2. So we judge a model or an effort level by total steps and total time, never by the delay of one step. This is one run.</p>
-<p><strong>4. Writing code is not where the points are lost.</strong> In the official match, on a codebase we had never seen, every check that graded the code directly got full points: 507 of 507. We lost points on answers computed from data (47 percent), on tests that missed faults at large volume (0 of 11 caught), and on getting submissions in. Code has tests that tell the model it is wrong. Nothing tells it “one rule is still missing” or “time is almost up”. So the next investment is in reading documents and in tests that try to break the code.</p>
+<p>Here is what we saw about the model itself: what to give it, how to choose it, and where it still loses points.</p>
+<p><strong>1. Balance rules in code against work given to the model.</strong> Code runs the same way every time and costs no tokens, but it only knows the cases its author thought of. The model can handle a case nobody planned for, but it can forget an instruction.</p>
+<p>Faults we fixed in code never came back. A fault we fixed only with an instruction came back twice: 16 points, then 63. But a wrong rule in code is wrong on every item at once, and that hurt us too. So code gets the mechanical parts, the model gets the judgment, and a rule may only block an item over something the grader scores.</p>
+<p><strong>2. Time is the number of steps times the seconds per step, so the stronger choice can be the faster one.</strong> The newer model (gpt-6.1-sol) beat the older one (gpt-6-sol) on the same pack and exam: 963 points against 853, for 176 credit against 325. It needed fewer steps per item, each step answered faster, and its cached input cost half as much.</p>
+<p>The newer model is often overloaded, so we test it before each match and keep a backup model ready.</p>
+<p>A higher reasoning effort works the same way. Each step gets slower, but there are fewer of them. On one incident, the highest effort took 12 requests instead of 28. Each request took 11 seconds instead of 6, and the total still fell from 2.8 minutes to 2.2.</p>
+<p>So we judge a model or an effort level by total steps and total time, never by the delay of one step. Each comparison is one run. Whether each of its steps is more often right, and how it compares with another vendor’s model, we have not measured.</p>
+<p><strong>3. Writing code is not where the points are lost.</strong> In the official match, on a codebase we had never seen, every check that graded the code directly got full points: 507 of 507. We lost points on answers computed from data (47 percent), on tests that missed faults at large volume (0 of 11 caught), and on getting submissions in.</p>
+<p>Code has tests that tell the model it is wrong. Nothing tells it “one rule is still missing” or “time is almost up”. So the next investment is in reading documents and in tests that try to break the code.</p>
 <h3 id="about-how-an-agent-works">About how an agent works</h3>
-<p><strong>5. An instruction in the prompt is not yet a behaviour.</strong> We told the orchestrator to wait 110 seconds in one call. It never did, because the platform it runs on has its own base instructions, and they forbid waiting more than 60 seconds. When ours and theirs conflict, theirs win. So before asking for a behaviour, we read the platform’s base instructions, and we call a change “measured” only after reading a real run.</p>
-<p><strong>6. The agent often already knows. It lacks a way to act on it.</strong> In many lost points, the deciding fact was in the agent’s own output before it submitted. One worker wrote down a conflict and submitted anyway. One wrote “it could be 3000” and submitted 0. One saw 17 product codes with an odd prefix and never looked them up. The doubt sat in a note, and the steps after it read only the structured fields. So everything known is written at once into the place that gets submitted, and a doubt becomes a field the hand-off check can read.</p>
-<p><strong>7. Checking at the end and sending work back is expensive.</strong> In one practice match, 30.7 of 160 worker-minutes were rework after the first hand-in. Each refusal is a full round: read the reason, redo, recheck, hand in again. And an instruction deep in a 31,000-character prompt gets less attention than a short list at the top. So “what scores” goes first in the brief, and we check during the work, not only at the end.</p>
+<p><strong>4. An instruction in the prompt is not yet a behaviour.</strong> We told the orchestrator to wait 110 seconds in one call. It never did, because the platform it runs on has its own base instructions, and they forbid waiting more than 60 seconds. When ours and theirs conflict, theirs win. So before asking for a behaviour, we read the platform’s base instructions, and we call a change “measured” only after reading a real run.</p>
+<p><strong>5. The agent often already knows. It lacks a way to act on it.</strong> In many lost points, the deciding fact was in the agent’s own output before it submitted. One worker wrote down a conflict and submitted anyway (problem 1). One wrote “it could be 3000” and submitted 0. One saw 17 product codes with an odd prefix and never looked them up (problem 4).</p>
+<p>The doubt sat in a note, and the steps after it read only the structured fields. So everything known is written at once into the place that gets submitted, and a doubt becomes a field the hand-off check can read.</p>
+<p><strong>6. Checking at the end and sending work back is expensive.</strong> In one practice match, 30.7 of 160 worker-minutes (minutes summed over all workers) were rework after the first hand-off. Each refusal is a full round: read the reason, redo, recheck, hand off again.</p>
+<p>And an instruction deep in a 31,000-character prompt gets less attention than a short list at the top. So “what scores” goes first in the brief, and we check during the work, not only at the end.</p>
 <h3 id="about-a-system-of-many-agents">About a system of many agents</h3>
-<p><strong>8. Running in parallel buys speed, then each shared resource becomes a way to lose points.</strong> Each worker acts as if it were alone. Ten shared things failed on us, among them the main branch, the test suite under load, the organizers’ rate limit, the limit on tool calls, the thread limit, and the build folder. None was on a list beforehand. We found each one by losing points or time. Now, before adding agents, we list every shared resource and give it an owner, a queue, or a budget.</p>
-<p><strong>9. The backup disappears exactly when it is needed.</strong> We added a second agent to compute the same answer separately. In the official match one incident had none, because the threads ran out, and the other’s came too late, because it competed with the worker for the same rate-limited logs. With the same model and the same brief, it also tends to make the same mistake. In the records we could read, it never once turned a wrong answer into a right one before submission. A backup needs resources of its own, reserved in advance.</p>
-<p><strong>10. Points fall off a cliff, so design for the worst case.</strong> The score does not drop slowly with lateness. One second late cost a whole item, 70 points. In practice our incidents took 3 to 7 minutes against a 10-minute deadline. The real match had an 8-minute deadline and three times the logs, so the margin was zero. We now test at the worst case, and always keep a valid answer ready to submit.</p>
-<h3 id="about-how-the-team-improves">About how the team improves</h3>
-<p><strong>11. We removed the very safety check the real match needed.</strong> An early match cost us 16 points for tests with no large inputs, so the pack got a check for it. On the practice exams that check did not raise the score, and two days before the official match we switched it off to go faster. The official match then had 11 items of that kind where practice had 1. We missed all 11 and lost 63 points, in a match we won by 12. Before dropping a check, ask which kind of fault it guards against, and whether your exams even contain that kind.</p>
-<p><strong>12. The score on a new exam is the real measure.</strong> On exams we had played many times we reached 1000. The first time we met each exam we scored 960, 984, 928, and then 779. Each replay fixes the faults that one exam exposes, and a new exam exposes others. So readiness is measured on an exam we have not seen.</p>
-<p><strong>13. A practice environment can teach the wrong thing.</strong> Our own offline grader was written from guesses. It marked a screenshot of demo data as wrong, and the real grader gave it full points. One rule in the pack had been written because of that lost point, which never existed. We no longer build a rule on a fake grader’s verdict when the real records say otherwise.</p>
-<p><strong>14. The first diagnosis after a match is often wrong.</strong> Our records have more than ten places where a first explanation was later corrected. Every time, the correction came from reading the agent’s own session, not from timings or log values. So a post-match analysis is a hypothesis until it is checked against the source.</p>
-<p><strong>15. Every step forward came from a person refusing the first answer.</strong> Four times the analysis stopped at “the provider is slower, the pack cannot change that”. Four times I asked again: are you sure, is this still shallow? All four led to a real step: breaking down where the time goes, the kit, and checks in code. When an answer brings relief, that is the signal to dig further.</p>
+<p><strong>7. Running in parallel buys speed, then each shared resource becomes a way to lose points.</strong> Each worker acts as if it were alone. Ten shared things failed on us, among them the main branch, the test suite under load, the organizers’ rate limit, the limit on tool calls, the thread limit, and the build folder.</p>
+<p>None was on a list beforehand. We found each one by losing points or time. Now, before adding agents, we list every shared resource and give it an owner, a queue, or a budget.</p>
+<p><strong>8. The backup disappears exactly when it is needed.</strong> We added a second agent to compute the same answer separately. In the official match one incident had none, because the threads ran out, and the other’s came too late, because it competed with the worker for the same rate-limited logs.</p>
+<p>With the same model and the same brief, it also tends to make the same mistake. In the records we could read, it never once turned a wrong answer into a right one before submission. A backup needs resources of its own, reserved in advance.</p>
+<p><strong>9. Points fall off a cliff, so design for the worst case.</strong> The score does not drop slowly with lateness. One second late cost a whole item, 70 points. In practice our incidents took 3 to 7 minutes against a 10-minute deadline. The real match had an 8-minute deadline and three times the logs, so the margin was zero. We now test at the worst case, and always keep a valid answer ready to submit.</p>
 <h2 id="open-ideas-for-the-next-match">Open ideas for the next match</h2>
-<p>None of these ideas is built or tested yet, so I keep them short. The details will come when we start. They come in two groups: ideas borrowed from how other people run agents, and our own.</p>
+<p>The ideas come in two groups: ideas borrowed from how other people run agents, and our own. The borrowed ones are not built yet, so I keep them short. Three of our own have been built and tried since the official match, and their results are mixed.</p>
 <h3 id="ideas-borrowed-from-other-peoples-systems">Ideas borrowed from other people’s systems</h3>
-<p>Each row is one idea, where it comes from, and the problem of ours it would fix.</p>
+<p>Each row gives the original idea and where it comes from, then how we would apply it to our pack and what it would fix. Problem and lesson numbers point to the sections above.</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Idea</th>
-<th>Borrowed from</th>
+<th>Original idea</th>
+<th>Where</th>
+<th>How we would apply it</th>
 <th>What it would fix</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>The worker writes each answer to disk the moment it knows it</td>
-<td><a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">Gas Town</a> by Steve Yegge, where “an agent is not a session”: work lives outside the session, so a crash loses nothing</td>
-<td>Two incidents scored 0 for the answer, because it was still in the worker’s context when time ran out</td>
+<td>“An agent is not a session”: work lives outside the session, so a crash loses nothing</td>
+<td><a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">Gas Town</a> by Steve Yegge</td>
+<td>The worker writes each answer field to disk the moment it knows it</td>
+<td>Problem 3: two incidents lost their answer points, because the answers were still in the workers’ context when time ran out</td>
 </tr>
 <tr>
 <td>2</td>
-<td>The helper keeps the steps of an item, and the worker asks it where it is</td>
-<td><a href="https://github.com/henryqin1997/statem">StateM</a>, a tool that keeps the steps of a long run in a file and checks every move</td>
-<td>A worker gathered data for five minutes before writing any answer</td>
+<td>Keep an agent’s steps in a runbook file outside its context, and move on only when the current step’s checks pass</td>
+<td><a href="https://github.com/henryqin1997/statem">StateM</a></td>
+<td>The helper keeps the steps of an item, and the worker moves to the next step only when the helper’s checks pass</td>
+<td>Problem 3: a worker gathered data for five minutes before writing any answer</td>
 </tr>
 <tr>
 <td>3</td>
-<td>The worker hands in “what I did not test” and “what I am unsure about” as fields</td>
-<td><a href="https://github.com/LEC-AI/claude-devfleet">Claude DevFleet</a>, where every agent ends with a report in fixed fields</td>
-<td>A worker wrote “it could be 3000” in free text and submitted 0</td>
+<td>Agents submit a report in fixed fields: what is done, what is open, what was tested and what was not</td>
+<td><a href="https://github.com/LEC-AI/claude-devfleet">Claude DevFleet</a></td>
+<td>The worker reports “what I did not test” and “what I am unsure about” as fields</td>
+<td>Lesson 5: a worker wrote “it could be 3000” in free text and submitted 0</td>
 </tr>
 <tr>
 <td>4</td>
+<td>The “Rule of Five”: a review with a different focus each time finds more</td>
+<td><a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">Gas Town</a></td>
 <td>The second agent gets a different job from the worker</td>
-<td>The “Rule of Five” in Gas Town: a review with a different focus each time finds more</td>
-<td>Our second agent repeated the worker’s work and its mistakes</td>
+<td>Lesson 8: our second agent repeated the worker’s work and its mistakes</td>
 </tr>
 <tr>
 <td>5</td>
-<td>When an item opens, the helper decides which checks it needs</td>
-<td>TypeSafe AI’s <a href="https://docs.typesafe.ai/patterns">patterns</a>: ask small fixed questions, and let code decide</td>
-<td>One check ran on every item, was switched off for all, and cost 63 points</td>
+<td>Split a decision into small questions for the model, and leave the decision to code</td>
+<td>TypeSafe AI’s <a href="https://docs.typesafe.ai/patterns">patterns</a></td>
+<td>When an item opens, the helper asks small questions and decides in code which checks the item needs</td>
+<td>Problem 12: the mutation check was one switch for every item, so turning it off for speed turned it off where it mattered, and cost 63 points</td>
 </tr>
 <tr>
 <td>6</td>
+<td>A task tracker for agents where one task can be blocked by another</td>
+<td><a href="https://github.com/gastownhall/beads">Beads</a></td>
 <td>“This item waits for that one” is recorded as data</td>
-<td><a href="https://github.com/gastownhall/beads">Beads</a>, a task tracker for agents where a task can be blocked by another</td>
-<td>The link is found today by matching sentences in a notes file</td>
+<td>Problem 10: today the link is found by matching sentences in a notes file</td>
 </tr>
 <tr>
 <td>7</td>
+<td>A Codex stop hook can block an agent from stopping and make it continue</td>
+<td><a href="https://locchh.github.io/handbook/ai/tool_tip/codex/">The handbook’s Codex page</a></td>
 <td>A stop hook keeps a worker from ending its turn before it has handed in</td>
-<td><a href="https://locchh.github.io/handbook/ai/tool_tip/codex/">The handbook’s Codex page</a>, which shows that a Codex hook can block an agent from stopping and make it continue</td>
 <td>Today this rule is only a line in the prompt</td>
 </tr>
 </tbody>
 </table>
-<p>Ideas 1 and 3 cost no extra model requests, so they go first.</p>
 <h3 id="our-own-ideas">Our own ideas</h3>
-<p>Our own ideas start from one worry. Every new match brings a new kind of problem, we fix it, and the next match brings another. Our first score on each new exam was 960, 984, 928, then 779, while on exams we had replayed we reached 1000. So the loop makes the pack good at exams it has already seen, and a final is one it has not.</p>
-<p>The ideas below are aimed at that.</p>
-<ol>
-<li><strong>Three more jobs for the helper.</strong> The helper prepares the logs for an incident, measures how well the tests catch faults, and follows every reference in the knowledge base. These are the three faults we did not fix.</li>
-<li><strong>More unseen practice exams.</strong> New mock codebases and new kinds of grading, with some exams held back and run only once. The number to watch is the first score on an exam we have never seen.</li>
-<li><strong>Visible work.</strong> The helper records every event as data, and a screen shows where each item and each worker is. Its first use is replaying a finished match to debug it.</li>
-<li><strong>More credit, spent on thinking.</strong> We spent 198 credit for 779 points, and credit only breaks a tie. We would pay 250 or 300 if it buys judgment, not longer runs.</li>
-<li><strong>A supervisor agent.</strong> One agent watches the whole match and adjusts a worker that is going the wrong way, on problems no rule was written for. It only watches at first, and gets its powers one at a time.</li>
-<li><strong>A new split of the ten threads.</strong> One orchestrator, three workers that take incidents first, five general workers, and one supervisor.</li>
-<li><strong>A loop that tests every fix on traps.</strong> When we fix a lost point, another agent builds the same fault in another form, a look-alike that is not the fault, and the worst case. A fix counts only if it passes all of them. The test runs in a small lab of a few items, not a whole match.</li>
-</ol>
-<p>Each idea will be one change in one version, tested the way the loop above describes.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+<p>We have pushed how fast the agents act about as far as it goes: warm workers, the kit, and the helper. So the next credit and minutes should buy a smarter agent, or more hands on a slow item, not a faster one. Here is what we tried toward that, and what is next.</p>
+<p><strong>Tried since the official match</strong></p>
+<ul>
+<li><strong>Supervisor</strong>: one more subagent that owns no item and reviews every hand-off before the helper submits it.
+<ul>
+<li>Result: “go” on 147 of 147 hand-offs over seven matches. In the two latest matches its holds added up to 11 to 12.5 minutes and 35 to 58 credit per match. A freer review in a lab sent back 6 of the 8 good hand-offs too.</li>
+<li>Why: it runs on the same model and reads the same documents as the worker, so it agrees where the worker is wrong (lesson 8).</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    W["Hand-off"] --> S["Supervisor"]
+    S -->|"go"| B["Submit"]
+    S -.->|"send back"| W
+</code></pre>
+<ul>
+<li><strong>Gate depth</strong>: the orchestrator gives a known safe item a light check (the helper’s gate alone) and anything else a deep one (plus the supervisor). When unsure, it goes deep.
+<ul>
+<li>Result: under “when unsure, go deep”, every item went deep, 17 of 17 and then 14 of 14. When a lab left the choice fully free, the orchestrator asked for a review on only 0 of 14 and 3 of 18 hand-offs.</li>
+<li>Why: each exam was new, so nothing counted as known safe. The depth is now a fixed rule by kind of item.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    I["Item"] -->|"known safe"| L["Light check"]
+    I -->|"unsure"| D["Deep check"]
+</code></pre>
+<ul>
+<li><strong>Partner</strong>: the orchestrator assigns a second worker to a slow item with a deadline, and the item’s lead worker names one part for it.
+<ul>
+<li>Result: free to choose, the lead refused a partner 24 times of 24. Once assigned, it named a part 8 of 8. In one live lab run, the last submission came at minute 15.2, against 19.8 in the same lab without a partner, for 173 credit against 161.</li>
+<li>Catch: an item without a partner slowed from 8.4 to 13.2 minutes, because the partner runs tests on the same disk. One run, not graded: not proven.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    O["Orchestrator"] -->|"assigns"| P["Partner"]
+    L["Lead"] -->|"names a part"| P
+    P -->|"commits"| L
+</code></pre>
+<p><strong>Not tried yet</strong></p>
+<ul>
+<li><strong>One reviewer per item</strong>: in place of one supervisor for the whole match, a reviewer that lives with one item from brief to hand-off. It sees the whole work, not a packet at the end.</li>
+<li><strong>Advisor and reviewer on a smarter model</strong>, such as gpt-6.2-astra: it plans the item, the helper logs the worker’s steps, and the same agent, keeping its context, reviews that log before the submission.
+<ul>
+<li>Risk: in a lab, another allowed model asked the supervisor’s question caught 0 of 2 faults. A smarter model helps only if it sees what the worker could not.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A["Advisor"] -->|"plan"| W["Worker"]
+    W -->|"step log"| A
+    A -->|"go"| S["Submit"]
+</code></pre>
+<p>Each idea will be one change in one version, tested by the loop above.</p>
+<p>In the end, everything here points to the worker, while it works. The helper made it faster, and the checks from outside did not make it smarter. So the key is a worker that uses its resources well and picks its pace by the clock.</p>
+<p>When time is not short, it should be careful: follow every rule to its source and test the large and odd cases. When time is short, or being first counts, it should be fast: hand in a valid answer early and improve it later. Either way, it must avoid the traps and hidden tests, because that is where our points went.</p>
+<p>A first step for this week: take one task your agent lost, and ask whether it was too slow or too careless. The answer tells you which mode it was missing.</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
 &copy; 2026 Locch. All rights reserved.
-<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/blogs/_astro/BlogPost.astro_astro_type_script_index_0_lang.D6FgcjAp.js"></script> </body> </html>
+<div class="social-links" data-astro-cid-sz7xmlte> <a href="https://m.webtoo.ls/@astro" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Mastodon</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/mastodon" data-astro-cid-sz7xmlte><path fill="currentColor" d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://twitter.com/astrodotbuild" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Follow Astro on Twitter</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/twitter" data-astro-cid-sz7xmlte><path fill="currentColor" d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" data-astro-cid-sz7xmlte></path></svg> </a> <a href="https://github.com/locchh" target="_blank" data-astro-cid-sz7xmlte> <span class="sr-only" data-astro-cid-sz7xmlte>Go to Astro's GitHub repo</span> <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github" data-astro-cid-sz7xmlte><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" data-astro-cid-sz7xmlte></path></svg> </a> </div> </footer>  <script type="module" src="/blogs/_astro/BlogPost.astro_astro_type_script_index_0_lang.CoGSfaBK.js"></script> </body> </html>
