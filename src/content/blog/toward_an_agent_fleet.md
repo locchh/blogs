@@ -480,9 +480,7 @@ We have pushed how fast the agents act about as far as it goes: warm workers, th
 
 **Tried since the official match**
 
-- **Supervisor**: one more subagent that owns no item and reviews every hand-off before the helper submits it.
-  - Result: "go" on 147 of 147 hand-offs over seven matches. In the two latest matches its holds added up to 11 to 12.5 minutes and 35 to 58 credit per match. A freer review in a lab sent back 6 of the 8 good hand-offs too.
-  - Why: it runs on the same model and reads the same documents as the worker, so it agrees where the worker is wrong (lesson 8).
+- **Supervisor**: one more agent that reviews every hand-off before it is submitted. It almost never sent anything back, yet it cost minutes and credit. It uses the same model and reads the same documents as the worker, so it makes the same mistakes (lesson 8).
 
 ```mermaid
 flowchart LR
@@ -491,9 +489,7 @@ flowchart LR
     S -.->|"send back"| W
 ```
 
-- **Gate depth**: the orchestrator gives a known safe item a light check (the helper's gate alone) and anything else a deep one (plus the supervisor). When unsure, it goes deep.
-  - Result: under "when unsure, go deep", every item went deep, 17 of 17 and then 14 of 14. When a lab left the choice fully free, the orchestrator asked for a review on only 0 of 14 and 3 of 18 hand-offs.
-  - Why: each exam was new, so nothing counted as known safe. The depth is now a fixed rule by kind of item.
+- **Gate depth**: the orchestrator chooses a light check for a simple item and a deep one for anything unusual. Every exam was new, so it chose the deep check for almost everything. Left fully free, it went the other way and skipped the review.
 
 ```mermaid
 flowchart LR
@@ -501,9 +497,7 @@ flowchart LR
     I -->|"unsure"| D["Deep check"]
 ```
 
-- **Partner**: the orchestrator assigns a second worker to a slow item with a deadline, and the item's lead worker names one part for it.
-  - Result: free to choose, the lead refused a partner 24 times of 24. Once assigned, it named a part 8 of 8. In one live lab run, the last submission came at minute 15.2, against 19.8 in the same lab without a partner, for 173 credit against 161.
-  - Catch: an item without a partner slowed from 8.4 to 13.2 minutes, because the partner runs tests on the same disk. One run, not graded: not proven.
+- **Partner**: a second worker takes one part of a slow item. Workers refused help when asked, so now the orchestrator assigns it. The first run finished sooner, but the items beside it slowed down. Not proven yet.
 
 ```mermaid
 flowchart LR
@@ -514,9 +508,8 @@ flowchart LR
 
 **Not tried yet**
 
-- **One reviewer per item**: in place of one supervisor for the whole match, a reviewer that lives with one item from brief to hand-off. It sees the whole work, not a packet at the end.
-- **Advisor and reviewer on a smarter model**, such as gpt-6.2-astra: it plans the item, the helper logs the worker's steps, and the same agent, keeping its context, reviews that log before the submission.
-  - Risk: in a lab, another allowed model asked the supervisor's question caught 0 of 2 faults. A smarter model helps only if it sees what the worker could not.
+- **One reviewer per item**: instead of one supervisor for the whole match, a reviewer that follows one item from start to hand-off. The worker itself can spawn it when it needs a second look.
+- **A smarter advisor**: a stronger model plans the item, then reviews the worker's steps against its plan before the submission. It only helps if it sees what the worker could not.
 
 ```mermaid
 flowchart LR
