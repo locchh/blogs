@@ -844,12 +844,7 @@
 <p>We have pushed how fast the agents act about as far as it goes: warm workers, the kit, and the helper. So the next credit and minutes should buy a smarter agent, or more hands on a slow item, not a faster one. Here is what we tried toward that, and what is next.</p>
 <p><strong>Tried since the official match</strong></p>
 <ul>
-<li><strong>Supervisor</strong>: one more subagent that owns no item and reviews every hand-off before the helper submits it.
-<ul>
-<li>Result: “go” on 147 of 147 hand-offs over seven matches. In the two latest matches its holds added up to 11 to 12.5 minutes and 35 to 58 credit per match. A freer review in a lab sent back 6 of the 8 good hand-offs too.</li>
-<li>Why: it runs on the same model and reads the same documents as the worker, so it agrees where the worker is wrong (lesson 8).</li>
-</ul>
-</li>
+<li><strong>Supervisor</strong>: one more agent that reviews every hand-off before it is submitted. It almost never sent anything back, yet it cost minutes and credit. It uses the same model and reads the same documents as the worker, so it makes the same mistakes (lesson 8).</li>
 </ul>
 <pre><code class="language-mermaid">flowchart LR
     W["Hand-off"] --> S["Supervisor"]
@@ -857,24 +852,14 @@
     S -.->|"send back"| W
 </code></pre>
 <ul>
-<li><strong>Gate depth</strong>: the orchestrator gives a known safe item a light check (the helper’s gate alone) and anything else a deep one (plus the supervisor). When unsure, it goes deep.
-<ul>
-<li>Result: under “when unsure, go deep”, every item went deep, 17 of 17 and then 14 of 14. When a lab left the choice fully free, the orchestrator asked for a review on only 0 of 14 and 3 of 18 hand-offs.</li>
-<li>Why: each exam was new, so nothing counted as known safe. The depth is now a fixed rule by kind of item.</li>
-</ul>
-</li>
+<li><strong>Gate depth</strong>: the orchestrator chooses a light check for a simple item and a deep one for anything unusual. Every exam was new, so it chose the deep check for almost everything. Left fully free, it went the other way and skipped the review.</li>
 </ul>
 <pre><code class="language-mermaid">flowchart LR
     I["Item"] -->|"known safe"| L["Light check"]
     I -->|"unsure"| D["Deep check"]
 </code></pre>
 <ul>
-<li><strong>Partner</strong>: the orchestrator assigns a second worker to a slow item with a deadline, and the item’s lead worker names one part for it.
-<ul>
-<li>Result: free to choose, the lead refused a partner 24 times of 24. Once assigned, it named a part 8 of 8. In one live lab run, the last submission came at minute 15.2, against 19.8 in the same lab without a partner, for 173 credit against 161.</li>
-<li>Catch: an item without a partner slowed from 8.4 to 13.2 minutes, because the partner runs tests on the same disk. One run, not graded: not proven.</li>
-</ul>
-</li>
+<li><strong>Partner</strong>: a second worker takes one part of a slow item. Workers refused help when asked, so now the orchestrator assigns it. The first run finished sooner, but the items beside it slowed down. Not proven yet.</li>
 </ul>
 <pre><code class="language-mermaid">flowchart LR
     O["Orchestrator"] -->|"assigns"| P["Partner"]
@@ -883,12 +868,8 @@
 </code></pre>
 <p><strong>Not tried yet</strong></p>
 <ul>
-<li><strong>One reviewer per item</strong>: in place of one supervisor for the whole match, a reviewer that lives with one item from brief to hand-off. It sees the whole work, not a packet at the end.</li>
-<li><strong>Advisor and reviewer on a smarter model</strong>, such as gpt-6.2-astra: it plans the item, the helper logs the worker’s steps, and the same agent, keeping its context, reviews that log before the submission.
-<ul>
-<li>Risk: in a lab, another allowed model asked the supervisor’s question caught 0 of 2 faults. A smarter model helps only if it sees what the worker could not.</li>
-</ul>
-</li>
+<li><strong>One reviewer per item</strong>: instead of one supervisor for the whole match, a reviewer that follows one item from start to hand-off. The worker itself can spawn it when it needs a second look.</li>
+<li><strong>A smarter advisor</strong>: a stronger model plans the item, then reviews the worker’s steps against its plan before the submission. It only helps if it sees what the worker could not.</li>
 </ul>
 <pre><code class="language-mermaid">flowchart LR
     A["Advisor"] -->|"plan"| W["Worker"]
